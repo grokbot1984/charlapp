@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#12100e" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Charlapp" />
+    <title>Charlapp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Oswald:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <section id="gate" class="screen gate" hidden>
+        <div class="gate-card">
+          <p class="brand">Charlapp</p>
+          <h1>Entra con tu nombre</h1>
+          <p class="lede">
+            Sin contraseñas en esta primera versión. Elige cómo te verán en los
+            grupos.
+          </p>
+          <form id="name-form" autocomplete="nickname">
+            <label for="display-name">Tu nombre</label>
+            <input
+              id="display-name"
+              name="displayName"
+              type="text"
+              maxlength="32"
+              placeholder="Por ejemplo, Antonio"
+              required
+              autofocus
+              enterkeyhint="go"
+            />
+            <button type="submit">Entrar</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="main" class="screen main" hidden>
+        <aside id="sidebar" class="sidebar">
+          <header class="sidebar-head">
+            <div>
+              <p class="brand">Charlapp</p>
+              <button id="change-name" class="name-chip" type="button" title="Cambiar nombre"></button>
+            </div>
+          </header>
+          <form id="create-form" class="create-form">
+            <label for="group-name">Nuevo grupo</label>
+            <div class="create-row">
+              <input
+                id="group-name"
+                name="groupName"
+                type="text"
+                maxlength="60"
+                placeholder="Nombre del grupo"
+                required
+                enterkeyhint="done"
+              />
+              <button type="submit">Crear</button>
+            </div>
+          </form>
+          <div id="group-list" class="group-list" role="list"></div>
+        </aside>
+
+        <section id="chat" class="chat is-empty">
+          <header class="chat-head">
+            <button id="back" class="icon-btn" type="button" aria-label="Volver a grupos">
+              ←
+            </button>
+            <div class="chat-title">
+              <h2 id="chat-name">Elige un grupo</h2>
+              <p id="chat-status">Únete a un grupo o crea uno nuevo</p>
+            </div>
+          </header>
+          <div id="messages" class="messages" aria-live="polite"></div>
+          <form id="compose" class="compose" hidden>
+            <label class="sr-only" for="message-text">Mensaje</label>
+            <textarea
+              id="message-text"
+              name="message"
+              rows="1"
+              maxlength="2000"
+              placeholder="Escribe un mensaje…"
+              enterkeyhint="send"
+            ></textarea>
+            <button type="submit" id="send-btn">Enviar</button>
+          </form>
+          <div id="empty-chat" class="empty-chat">
+            <p>Elige un grupo de la lista o crea uno para empezar a hablar.</p>
+          </div>
+        </section>
+      </section>
+    </div>
+    <p id="toast" class="toast" hidden role="status"></p>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

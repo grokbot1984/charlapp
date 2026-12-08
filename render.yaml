@@ -1,0 +1,19 @@
+# Render Blueprint de Charlapp (plan gratuito, sin tarjeta).
+# Uso: Dashboard de Render -> New -> Blueprint -> elegir el repositorio.
+# La URL de la base de datos (Neon) se pega a mano una vez (sync: false).
+services:
+  - type: web
+    name: charlapp
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: main
+    buildCommand: npm ci --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL # cadena de conexión de Neon (postgresql://...)
+        sync: false
